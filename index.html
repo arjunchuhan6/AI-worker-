@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Camera Assistant Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>AI Camera Assistant (Demo)</h1>
+          <p>
+            Camera, speech recognition, aur text-to-speech ka use karke ek
+            human-like conversation demo.
+          </p>
+        </div>
+        <div class="badge">Browser-only prototype</div>
+      </header>
+
+      <section class="content">
+        <div class="video-panel">
+          <div class="panel-header">
+            <h2>Client View</h2>
+            <span class="status" id="cameraStatus">Camera: Not started</span>
+          </div>
+          <video id="camera" autoplay playsinline muted></video>
+          <div class="tip">Camera permission allow karen.</div>
+        </div>
+
+        <div class="chat-panel">
+          <div class="panel-header">
+            <h2>AI Assistant</h2>
+            <span class="status" id="speechStatus">Speech: idle</span>
+          </div>
+
+          <div class="assistant">
+            <div class="avatar" id="avatar">
+              <div class="avatar-eye left"></div>
+              <div class="avatar-eye right"></div>
+              <div class="avatar-mouth" id="avatarMouth"></div>
+            </div>
+            <div>
+              <p class="assistant-name">Sakhi AI</p>
+              <p class="assistant-role">Realtime Hindi-first helper</p>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="startBtn">Start</button>
+            <button id="stopBtn" disabled>Stop</button>
+            <label class="toggle">
+              <input type="checkbox" id="speechToggle" checked />
+              <span>AI voice on</span>
+            </label>
+          </div>
+
+          <div class="bubble user">
+            <h3>Client says</h3>
+            <p id="clientText">(awaiting speech...)</p>
+          </div>
+
+          <div class="bubble ai">
+            <h3>AI says</h3>
+            <p id="aiText">Namaste! Main tayyar hoon.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tips">
+        <h2>Notes</h2>
+        <ul>
+          <li>Speech recognition Chrome/Edge me best kaam karta hai.</li>
+          <li>Camera stream browser me hi rehta hai, server par upload nahi hota.</li>
+          <li>Yeh demo rule-based replies use karta hai. Real AI ke liye backend model add karein.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
