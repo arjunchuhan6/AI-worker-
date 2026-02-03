@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Camera Assistant Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>AI Camera Assistant (Demo)</h1>
+        <p>
+          Browser ka camera, speech recognition, aur text-to-speech ka use karke ek
+          basic human-like conversation demo.
+        </p>
+      </header>
+
+      <section class="content">
+        <div class="video-panel">
+          <video id="camera" autoplay playsinline muted></video>
+          <div class="status" id="cameraStatus">Camera: Not started</div>
+        </div>
+
+        <div class="chat-panel">
+          <div class="controls">
+            <button id="startBtn">Start</button>
+            <button id="stopBtn" disabled>Stop</button>
+            <label class="toggle">
+              <input type="checkbox" id="speechToggle" checked />
+              <span>AI voice on</span>
+            </label>
+          </div>
+
+          <div class="bubble user">
+            <h3>Client says</h3>
+            <p id="clientText">(awaiting speech...)</p>
+          </div>
+
+          <div class="bubble ai">
+            <h3>AI says</h3>
+            <p id="aiText">Namaste! Main tayyar hoon.</p>
+          </div>
+
+          <div class="status" id="speechStatus">Speech: idle</div>
+        </div>
+      </section>
+
+      <section class="tips">
+        <h2>Notes</h2>
+        <ul>
+          <li>Camera allow karna hoga, tab hi video dikhega.</li>
+          <li>Speech recognition Chrome/Edge me best kaam karta hai.</li>
+          <li>Yeh demo basic rule-based replies use karta hai.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
